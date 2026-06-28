@@ -8,51 +8,17 @@ class User(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
 
-    username = db.Column(
-        db.String(50),
-        unique=True,
-        nullable=False
-    )
-
-    email = db.Column(
-        db.String(100),
-        unique=True,
-        nullable=False
-    )
-
-    password_hash = db.Column(
-        db.String(255),
-        nullable=False
-    )
-
-    role = db.Column(
-        db.String(20),
-        nullable=False
-    )
-
-    approval_status = db.Column(
-        db.String(20),
-        nullable=False,
-        default="Approved"
-    )
-
-    is_blacklisted = db.Column(
-        db.Boolean,
-        nullable=False,
-        default=False
-    )
-
-    bookings = db.relationship(
-        "Booking",
-        backref="user",
-        lazy=True
-    )
-
-    staff_assignments = db.relationship(
-        "TrekStaffAssignment",
-        backref="staff",
-        lazy=True
-    )
+    username = db.Column(db.String(50),unique=True,nullable=False)
+    email = db.Column(db.String(100),unique=True,nullable=False)
+    password_hash = db.Column(db.String(255),nullable=False)
+    role = db.Column(db.String(20),nullable=False)
+    approval_status = db.Column(db.String(20),nullable=False,default="Approved")
+    is_blacklisted = db.Column(db.Boolean,nullable=False,default=False)
+    bio = db.Column(db.Text,nullable=False)
+    phone_number = db.Column(db.String(20),nullable=True)
+    bookings = db.relationship("Booking",backref="user",lazy=True)
+    staff_assignments = db.relationship("TrekStaffAssignment",backref="staff",lazy=True)
+    
 
     def __repr__(self):
         return f"<User {self.username}>"
