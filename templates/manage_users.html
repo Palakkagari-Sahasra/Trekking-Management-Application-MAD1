@@ -1,0 +1,64 @@
+{% extends "admin_base.html" %}
+
+{% block title %}
+Manage Users
+{% endblock %}
+
+{% block content %}
+
+<h2>Manage Users</h2>
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<table border="1" cellpadding="8">
+
+<tr>
+    <th>ID</th>
+    <th>Username</th>
+    <th>Email</th>
+    <th>Phone</th>
+    <th>Blacklisted</th>
+    <th>Action</th>
+</tr>
+
+{% for user in users %}
+
+<tr>
+
+<td>{{ user.id }}</td>
+<td>{{ user.username }}</td>
+<td>{{ user.email }}</td>
+<td>{{ user.phone_number }}</td>
+<td>{{ user.is_blacklisted }}</td>
+
+<td>
+
+{% if user.is_blacklisted %}
+
+<a href="{{ url_for('admin.unblacklist_user', user_id=user.id) }}">
+Unblacklist
+</a>
+
+{% else %}
+
+<a href="{{ url_for('admin.blacklist_user', user_id=user.id) }}">
+Blacklist
+</a>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

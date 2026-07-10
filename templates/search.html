@@ -1,0 +1,60 @@
+{% extends "admin_base.html" %}
+
+{% block title %}
+Search
+{% endblock %}
+
+{% block content %}
+
+<h2>Search Results</h2>
+
+{% if users %}
+<h3>Users</h3>
+
+<ul>
+{% for user in users %}
+<li>
+ID: {{ user.id }} |
+{{ user.username }}
+({{ user.email }})
+</li>
+{% endfor %}
+</ul>
+{% endif %}
+
+
+{% if staff %}
+<h3>Staff</h3>
+
+<ul>
+{% for member in staff %}
+<li>
+ID: {{ member.id }} |
+{{ member.username }}
+({{ member.email }})
+</li>
+{% endfor %}
+</ul>
+{% endif %}
+
+
+{% if treks %}
+<h3>Treks</h3>
+
+<ul>
+{% for trek in treks %}
+<li>
+ID: {{ trek.id }} |
+{{ trek.name }} -
+{{ trek.location }}
+</li>
+{% endfor %}
+</ul>
+{% endif %}
+
+
+{% if not users and not staff and not treks %}
+<p>No results found.</p>
+{% endif %}
+
+{% endblock %}

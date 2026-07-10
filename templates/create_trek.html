@@ -1,0 +1,89 @@
+{% extends "admin_base.html" %}
+
+{% block title %}
+Create Trek
+{% endblock %}
+
+{% block content %}
+
+<h2>Create Trek</h2>
+
+<form method="POST">
+
+    <label>Trek Name</label><br>
+    <input type="text" name="name" required><br><br>
+
+    <label>Location</label><br>
+    <input type="text" name="location" required><br><br>
+
+    <label>Difficulty</label><br>
+
+    <select name="difficulty">
+
+        <option>Easy</option>
+
+        <option>Moderate</option>
+
+        <option>Hard</option>
+
+    </select>
+
+    <br><br>
+
+    <label>Duration (Days)</label><br>
+    <input type="number" name="duration" required><br><br>
+
+    <label>Available Slots</label><br>
+    <input type="number" name="available_slots" required><br><br>
+
+    <label>Start Date</label><br>
+    <input type="date" name="start_date" required><br><br>
+
+    <label>End Date</label><br>
+    <input type="date" name="end_date" required><br><br>
+
+    <label>Status</label><br>
+
+    <select name="status">
+    <option selected>Pending</option>
+    <option>Approved</option>
+    <option>Open</option>
+    <option>Closed</option>
+    <option>Completed</option>
+    </select>
+
+    <br><br>
+
+    <label>Description</label><br>
+
+    <textarea
+        name="description"
+        rows="5"
+        cols="40">
+    </textarea>
+
+    <br><br>
+<label>Assign Staff </label>
+
+<select name="staff_id">
+
+<option value="">No Staff</option>
+
+{% for staff in staff_members %}
+
+<option value="{{ staff.id }}">
+
+{{ staff.username }}
+
+</option>
+
+{% endfor %}
+
+</select>
+<br><br>
+    <button type="submit">
+        Create Trek
+    </button>
+
+</form>
+{% endblock %}

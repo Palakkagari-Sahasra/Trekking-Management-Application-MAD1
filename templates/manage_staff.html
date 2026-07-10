@@ -1,0 +1,78 @@
+{% extends "admin_base.html" %}
+
+{% block title %}
+Manage Staff
+{% endblock %}
+
+{% block content %}
+
+<h2>Manage Staff</h2>
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<table border="1" cellpadding="8">
+
+<tr>
+    <th>ID</th>
+    <th>Username</th>
+    <th>Email</th>
+    <th>Phone</th>
+    <th>Status</th>
+    <th>Blacklisted</th>
+    <th>Action</th>
+</tr>
+
+{% for staff in staff_members %}
+
+<tr>
+
+<td>{{ staff.id }}</td>
+<td>{{ staff.username }}</td>
+<td>{{ staff.email }}</td>
+<td>{{ staff.phone_number }}</td>
+<td>{{ staff.approval_status }}</td>
+<td>{{ staff.is_blacklisted }}</td>
+
+<td>
+
+{% if staff.approval_status == "Pending" %}
+
+<a href="{{ url_for('admin.approve_staff', staff_id=staff.id) }}">
+Approve
+</a>
+
+|
+
+<a href="{{ url_for('admin.reject_staff', staff_id=staff.id) }}">
+Reject
+</a>
+
+{% elif staff.is_blacklisted %}
+
+<a href="{{ url_for('admin.unblacklist_staff', staff_id=staff.id) }}">
+Unblacklist
+</a>
+
+{% else %}
+
+<a href="{{ url_for('admin.blacklist_staff', staff_id=staff.id) }}">
+Blacklist
+</a>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

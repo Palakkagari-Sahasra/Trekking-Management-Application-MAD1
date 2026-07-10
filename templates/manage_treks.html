@@ -1,0 +1,62 @@
+{% extends "admin_base.html" %}
+
+{% block title %}
+Manage Treks
+{% endblock %}
+
+{% block content %}
+
+<h2>Manage Treks</h2>
+
+<a href="{{ url_for('admin.create_trek') }}">
++ Create Trek
+</a>
+
+<br><br>
+
+<table border="1" cellpadding="8">
+
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Location</th>
+    <th>Difficulty</th>
+    <th>Duration</th>
+    <th>Slots</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+
+{% for trek in treks %}
+
+<tr>
+
+<td>{{ trek.id }}</td>
+<td>{{ trek.name }}</td>
+<td>{{ trek.location }}</td>
+<td>{{ trek.difficulty }}</td>
+<td>{{ trek.duration }}</td>
+<td>{{ trek.available_slots }}</td>
+<td>{{ trek.status }}</td>
+
+<td>
+
+<a href="{{ url_for('admin.edit_trek', trek_id=trek.id) }}">
+Edit
+</a>
+
+|
+
+<a href="{{ url_for('admin.delete_trek', trek_id=trek.id) }}">
+Delete
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

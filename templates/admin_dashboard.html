@@ -1,16 +1,21 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Admin Dashboard</title>
-</head>
-<body>
+{% extends "admin_base.html" %}
 
-    <h1>Admin Dashboard</h1>
+{% block title %}
+Admin Dashboard
+{% endblock %}
 
-    <p>Welcome {{ username }}</p>
+{% block content %}
+<h3>Welcome, {{ username }}</h3>
+<h2>Dashboard</h2>
 
+<p><strong>Total Treks:</strong> {{ total_treks }}</p>
 
-    <a href="{{ url_for('logout') }}">Logout</a>
+<p><strong>Total Trekkers:</strong> {{ total_users }}</p>
 
-</body>
-</html>
+<p><strong>Total Staff:</strong> {{ total_staff }}</p>
+
+<p><strong>Pending Staff Requests:</strong> {{ pending_staff }}</p>
+
+<p><strong>Total Bookings:</strong> {{ total_bookings }}</p>
+
+{% endblock %}
