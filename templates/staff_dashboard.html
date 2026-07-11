@@ -1,16 +1,62 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Staff Dashboard</title>
-</head>
-<body>
+{% extends "staff_base.html" %}
 
-    <h1>Staff Dashboard</h1>
+{% block title %}
+Staff Dashboard
+{% endblock %}
 
-    <p>Welcome {{ username }}</p>
+{% block content %}
 
+<h2>
+Welcome {{ username }}
+</h2>
 
-    <a href="{{ url_for('authentication.logout') }}">Logout</a>
+<table border="1" cellpadding="8">
 
-</body>
-</html>
+<tr>
+
+<th>Trek</th>
+
+<th>Location</th>
+
+<th>Status</th>
+
+<th>Available Slots</th>
+
+<th>Registered Trekkers</th>
+
+<th>Action</th>
+
+</tr>
+
+{% for item in assigned_treks %}
+
+<tr>
+
+<td>{{ item.trek.name }}</td>
+
+<td>{{ item.trek.location }}</td>
+
+<td>{{ item.trek.status }}</td>
+
+<td>{{ item.trek.available_slots }}</td>
+
+<td>{{ item.participant_count }}</td>
+
+<td>
+
+<a href="{{ url_for('staff.manage_trek',
+trek_id=item.trek.id) }}">
+
+Manage
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

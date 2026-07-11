@@ -161,15 +161,15 @@ def create_trek():
         description = request.form["description"]
 
         trek = Trek(
-            name=name,
-            location=location,
-            difficulty=difficulty,
-            duration=duration,
-            available_slots=available_slots,
-            start_date=start_date,
-            end_date=end_date,
-            status=status,
-            description=description
+            name=request.form["name"],
+            location=request.form["location"],
+            difficulty=request.form["difficulty"],
+            duration=request.form["duration"],
+            available_slots=request.form["available_slots"],
+            start_date=datetime.strptime(request.form["start_date"], "%Y-%m-%d").date(),
+            end_date=datetime.strptime(request.form["end_date"], "%Y-%m-%d").date(),
+            status=request.form["status"],     
+            description=request.form["description"]
         )
 
         db.session.add(trek)
@@ -215,47 +215,66 @@ def edit_trek(trek_id):
 
     if request.method == "POST":
 
-        trek.name = request.form["name"]
-        trek.location = request.form["location"]
-        trek.difficulty = request.form["difficulty"]
-        trek.duration = int(request.form["duration"])
-        trek.available_slots = int(request.form["available_slots"])
+        # Completed treks cannot be edited
+        if trek.status == "Completed":
+            flash("Completed treks cannot be modified.")
+            return redirect(url_for("admin.manage_treks"))
 
-        trek.start_date = datetime.strptime(
-            request.form["start_date"],
-            "%Y-%m-%d"
-        ).date()
+        # Only Pending and Approved treks can have all details edited
+        if trek.status in ["Pending", "Approved"]:
 
-        trek.end_date = datetime.strptime(
-            request.form["end_date"],
-            "%Y-%m-%d"
-        ).date()
+            trek.name = request.form["name"]
+            trek.location = request.form["location"]
+            trek.difficulty = request.form["difficulty"]
+            trek.duration = int(request.form["duration"])
+            trek.available_slots = int(request.form["available_slots"])
 
-        trek.status = request.form["status"]
-        trek.description = request.form["description"]
+            trek.start_date = datetime.strptime(
+                request.form["start_date"],
+                "%Y-%m-%d"
+            ).date()
 
-        staff_id = request.form["staff_id"]
+            trek.end_date = datetime.strptime(
+                request.form["end_date"],
+                "%Y-%m-%d"
+            ).date()
 
-        if assignment:
+            trek.description = request.form["description"]
 
-            if staff_id == "":
+            staff_id = request.form["staff_id"]
 
-                db.session.delete(assignment)
+            if assignment:
+
+                if staff_id == "":
+                    db.session.delete(assignment)
+                else:
+                    assignment.staff_id = int(staff_id)
 
             else:
 
-                assignment.staff_id = int(staff_id)
+                if staff_id != "":
+                    new_assignment = TrekStaffAssignment(
+                        trek_id=trek.id,
+                        staff_id=int(staff_id)
+                    )
+                    db.session.add(new_assignment)
 
-        else:
+        # Status transition (applies to Pending, Approved, Open and Closed)
+        new_status = request.form["status"]
 
-            if staff_id != "":
+        allowed_transitions = {
+            "Pending": ["Pending", "Approved"],
+            "Approved": ["Approved", "Open"],
+            "Open": ["Open", "Closed"],
+            "Closed": ["Closed", "Completed"],
+            "Completed": []
+        }
 
-                new_assignment = TrekStaffAssignment(
-                    trek_id=trek.id,
-                    staff_id=int(staff_id)
-                )
+        if new_status not in allowed_transitions[trek.status]:
+            flash("Invalid status transition.")
+            return redirect(url_for("admin.edit_trek", trek_id=trek.id))
 
-                db.session.add(new_assignment)
+        trek.status = new_status
 
         db.session.commit()
 
@@ -263,12 +282,39 @@ def edit_trek(trek_id):
 
         return redirect(url_for("admin.manage_treks"))
 
+    # This MUST be outside the POST block
     return render_template(
         "edit_trek.html",
         trek=trek,
         staff_members=approved_staff,
         assignment=assignment
     )
+@admin_bp.route("/admin/delete_trek/<int:trek_id>")
+def delete_trek(trek_id):
+
+    if session.get("role") != "admin":
+        return redirect(url_for("authentication.login"))
+
+    trek = Trek.query.get_or_404(trek_id)
+
+    # Don't allow deleting completed treks
+    if trek.status == "Completed":
+        flash("Completed treks cannot be deleted.")
+        return redirect(url_for("admin.manage_treks"))
+
+    # Don't allow deleting treks that already have bookings
+    if Booking.query.filter_by(trek_id=trek.id).first():
+        flash("Cannot delete a trek with existing bookings.")
+        return redirect(url_for("admin.manage_treks"))
+
+    TrekStaffAssignment.query.filter_by(trek_id=trek.id).delete()
+
+    db.session.delete(trek)
+    db.session.commit()
+
+    flash("Trek deleted successfully.")
+
+    return redirect(url_for("admin.manage_treks"))
 @admin_bp.route("/admin/users")
 def manage_users():
 
@@ -316,27 +362,7 @@ def unblacklist_user(user_id):
     flash("User unblacklisted successfully.")
 
     return redirect(url_for("admin.manage_users"))
-@admin_bp.route("/admin/delete_trek/<int:trek_id>")
-def delete_trek(trek_id):
 
-    if session.get("role") != "admin":
-        return redirect(url_for("authentication.login"))
-
-    trek = Trek.query.get_or_404(trek_id)
-
-    # Delete any staff assignments first
-    TrekStaffAssignment.query.filter_by(trek_id=trek.id).delete()
-
-    # Delete all bookings for this trek
-    Booking.query.filter_by(trek_id=trek.id).delete()
-
-    # Delete the trek
-    db.session.delete(trek)
-    db.session.commit()
-
-    flash("Trek deleted successfully.")
-
-    return redirect(url_for("admin.manage_treks"))
 @admin_bp.route("/admin/bookings")
 def view_bookings():
 

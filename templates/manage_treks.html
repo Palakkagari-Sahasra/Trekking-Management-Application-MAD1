@@ -46,10 +46,14 @@ Edit
 </a>
 
 |
+{% if trek.status == "Pending" or trek.status == "Approved" %}
 
-<a href="{{ url_for('admin.delete_trek', trek_id=trek.id) }}">
-Delete
+<a href="{{ url_for('admin.delete_trek', trek_id=trek.id) }}"
+   class="btn btn-danger btn-sm">
+    Delete
 </a>
+
+{% endif %}
 
 </td>
 

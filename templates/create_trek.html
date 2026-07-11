@@ -31,10 +31,10 @@ Create Trek
     <br><br>
 
     <label>Duration (Days)</label><br>
-    <input type="number" name="duration" required><br><br>
+    <input type="number" name="duration" min="1" step="1" required><br><br>
 
     <label>Available Slots</label><br>
-    <input type="number" name="available_slots" required><br><br>
+    <input type="number" name="available_slots" min="1" step="1" required><br><br>
 
     <label>Start Date</label><br>
     <input type="date" name="start_date" required><br><br>
@@ -44,15 +44,12 @@ Create Trek
 
     <label>Status</label><br>
 
-    <select name="status">
-    <option selected>Pending</option>
-    <option>Approved</option>
-    <option>Open</option>
-    <option>Closed</option>
-    <option>Completed</option>
-    </select>
+<select name="status" required>
+    <option value="Pending">Pending</option>
+    <option value="Approved">Approved</option>
+</select>
 
-    <br><br>
+<br><br>
 
     <label>Description</label><br>
 

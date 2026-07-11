@@ -1,0 +1,55 @@
+{% extends "staff_base.html" %}
+
+{% block title %}
+My Profile
+{% endblock %}
+
+{% block content %}
+
+<h2>My Profile</h2>
+
+<form method="POST">
+
+<label>Username</label><br>
+
+<input
+type="text"
+value="{{ staff.username }}"
+readonly>
+
+<br><br>
+
+<label>Email</label><br>
+
+<input
+type="email"
+value="{{ staff.email }}"
+readonly>
+
+<br><br>
+
+<label>Phone Number</label><br>
+
+<input
+type="text"
+name="phone_number"
+value="{{ staff.phone_number }}">
+
+<br><br>
+
+<label>Bio</label><br>
+
+<textarea
+name="bio"
+rows="5"
+cols="40">{{ staff.bio }}</textarea>
+
+<br><br>
+
+<button type="submit">
+Update Profile
+</button>
+
+</form>
+
+{% endblock %}

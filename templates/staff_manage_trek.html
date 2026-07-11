@@ -1,0 +1,114 @@
+{% extends "staff_base.html" %}
+
+{% block title %}
+Manage Trek
+{% endblock %}
+
+{% block content %}
+
+<h2>{{ trek.name }}</h2>
+
+<form method="POST">
+
+{% if trek.status == "Approved" %}
+
+<label>Available Slots</label><br>
+
+<input
+    type="number"
+    name="available_slots"
+    value="{{ trek.available_slots }}"
+    min="1"
+    required>
+
+<br><br>
+
+{% endif %}
+
+<label>Status</label><br>
+
+<select name="status">
+
+{% if trek.status=="Approved" %}
+
+<option value="Open">
+Open
+</option>
+
+{% elif trek.status=="Open" %}
+
+<option value="Closed">
+Closed
+</option>
+
+{% elif trek.status=="Closed" %}
+
+<option value="Completed">
+Completed
+</option>
+
+{% elif trek.status=="Completed" %}
+
+<option selected disabled>
+Completed
+</option>
+
+{% endif %}
+
+</select>
+
+<br><br>
+
+{% if trek.status!="Completed" %}
+
+<button type="submit">
+
+Update Trek
+
+</button>
+
+{% else %}
+
+<button disabled>
+
+Completed
+
+</button>
+
+{% endif %}
+
+</form>
+
+<hr>
+
+<h3>Registered Trekkers</h3>
+
+<table border="1" cellpadding="8">
+
+<tr>
+
+<th>Username</th>
+
+<th>Email</th>
+
+<th>Phone</th>
+
+</tr>
+
+{% for booking in bookings %}
+
+<tr>
+
+<td>{{ booking.user.username }}</td>
+
+<td>{{ booking.user.email }}</td>
+
+<td>{{ booking.user.phone_number }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}
