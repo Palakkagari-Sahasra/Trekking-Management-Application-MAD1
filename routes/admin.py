@@ -275,7 +275,15 @@ def edit_trek(trek_id):
             return redirect(url_for("admin.edit_trek", trek_id=trek.id))
 
         trek.status = new_status
+        if new_status == "Completed":
 
+            bookings = Booking.query.filter_by(
+                trek_id=trek.id,
+                status="Booked"
+            ).all()
+
+            for booking in bookings:
+                booking.status = "Completed"
         db.session.commit()
 
         flash("Trek updated successfully.")

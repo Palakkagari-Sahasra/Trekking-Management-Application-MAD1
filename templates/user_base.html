@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>{% block title %}{% endblock %}</title>
+</head>
+
+<body>
+
+<h1>Trekking Management System</h1>
+
+<hr>
+
+<table width="100%">
+
+<tr>
+
+<td width="20%" valign="top">
+
+<h3>Menu</h3>
+
+<ul>
+
+<li>
+<a href="{{ url_for('user.user_dashboard') }}">
+Dashboard
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('user.user_bookings') }}">
+My Bookings
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('user.user_trekking_history') }}">
+Trekking History
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('user.user_profile') }}">
+My Profile
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('authentication.logout') }}">
+Logout
+</a>
+</li>
+
+</ul>
+
+</td>
+
+<td valign="top">
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+
+{% for message in messages %}
+
+<p style="color:green;">
+{{ message }}
+</p>
+
+{% endfor %}
+
+{% endif %}
+{% endwith %}
+
+{% block content %}
+{% endblock %}
+
+</td>
+
+</tr>
+
+</table>
+
+</body>
+
+</html>

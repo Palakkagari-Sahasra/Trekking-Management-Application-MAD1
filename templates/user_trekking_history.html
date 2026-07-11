@@ -1,0 +1,57 @@
+{% extends "user_base.html" %}
+
+{% block title %}
+Trekking History
+{% endblock %}
+
+{% block content %}
+
+<h2>Trekking History</h2>
+
+{% if bookings %}
+
+<table border="1" cellpadding="8">
+
+<tr>
+
+<th>Booking ID</th>
+<th>Trek Name</th>
+<th>Location</th>
+<th>Difficulty</th>
+<th>Duration</th>
+<th>Booking Date</th>
+<th>Completed On</th>
+
+</tr>
+
+{% for booking in bookings %}
+
+<tr>
+
+<td>{{ booking.id }}</td>
+
+<td>{{ booking.trek.name }}</td>
+
+<td>{{ booking.trek.location }}</td>
+
+<td>{{ booking.trek.difficulty }}</td>
+
+<td>{{ booking.trek.duration }} Days</td>
+
+<td>{{ booking.booking_date }}</td>
+
+<td>{{ booking.trek.end_date }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% else %}
+
+<p>You have not completed any treks yet.</p>
+
+{% endif %}
+
+{% endblock %}

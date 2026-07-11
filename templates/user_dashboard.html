@@ -1,16 +1,126 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>User Dashboard</title>
-</head>
-<body>
+{% extends "user_base.html" %}
 
-    <h1>User Dashboard</h1>
+{% block title %}
+User Dashboard
+{% endblock %}
 
-    <p>Welcome {{ username }}</p>
+{% block content %}
 
+<h2>Available Treks</h2>
 
-    <a href="{{ url_for('authentication.logout') }}">Logout</a>
+<form method="GET">
 
-</body>
-</html>
+    <label>Location</label>
+
+    <input
+        type="text"
+        name="location"
+        value="{{ location }}"
+        placeholder="Search by location"
+    >
+
+    <label>Difficulty</label>
+
+    <select name="difficulty">
+
+        <option value="">All</option>
+
+        <option value="Easy"
+        {% if difficulty=="Easy" %}selected{% endif %}>
+        Easy
+        </option>
+
+        <option value="Moderate"
+        {% if difficulty=="Moderate" %}selected{% endif %}>
+        Moderate
+        </option>
+
+        <option value="Hard"
+        {% if difficulty=="Hard" %}selected{% endif %}>
+        Hard
+        </option>
+
+    </select>
+
+    <button type="submit">
+        Search
+    </button>
+
+</form>
+
+<br>
+
+{% if treks %}
+
+<table border="1" cellpadding="8">
+
+<tr>
+
+<th>ID</th>
+<th>Name</th>
+<th>Location</th>
+<th>Difficulty</th>
+<th>Duration</th>
+<th>Available Slots</th>
+<th>Start Date</th>
+<th>End Date</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+{% for trek in treks %}
+
+<tr>
+
+<td>{{ trek.id }}</td>
+
+<td>{{ trek.name }}</td>
+
+<td>{{ trek.location }}</td>
+
+<td>{{ trek.difficulty }}</td>
+
+<td>{{ trek.duration }} Days</td>
+
+<td>{{ trek.available_slots }}</td>
+
+<td>{{ trek.start_date }}</td>
+
+<td>{{ trek.end_date }}</td>
+
+<td>{{ trek.status }}</td>
+
+<td>
+
+{% if trek.id in booked_treks %}
+
+Already Booked
+
+{% elif trek.available_slots <= 0 %}
+
+Full
+
+{% else %}
+
+<a href="{{ url_for('user.book_trek', trek_id=trek.id) }}">
+Book Trek
+</a>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% else %}
+
+<p>No open treks available.</p>
+
+{% endif %}
+
+{% endblock %}

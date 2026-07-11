@@ -1,0 +1,59 @@
+{% extends "user_base.html" %}
+
+{% block title %}
+My Profile
+{% endblock %}
+
+{% block content %}
+
+<h2>My Profile</h2>
+
+<form method="POST">
+
+<label>Username</label><br>
+
+<input
+type="text"
+value="{{ user.username }}"
+readonly>
+
+<br><br>
+
+<label>Email</label><br>
+
+<input
+type="email"
+value="{{ user.email }}"
+readonly>
+
+<br><br>
+
+<label>Phone Number</label><br>
+
+<input
+type="text"
+name="phone_number"
+value="{{ user.phone_number }}"
+required>
+
+<br><br>
+
+<label>Bio</label><br>
+
+<textarea
+name="bio"
+rows="5"
+cols="40"
+required>{{ user.bio }}</textarea>
+
+<br><br>
+
+<button type="submit">
+
+Update Profile
+
+</button>
+
+</form>
+
+{% endblock %}

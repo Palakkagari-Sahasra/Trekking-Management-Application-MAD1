@@ -1,0 +1,80 @@
+{% extends "user_base.html" %}
+
+{% block title %}
+My Bookings
+{% endblock %}
+
+{% block content %}
+
+<h2>My Bookings</h2>
+
+{% if bookings %}
+
+<table border="1" cellpadding="8">
+
+    <tr>
+        <th>Booking ID</th>
+        <th>Trek Name</th>
+        <th>Location</th>
+        <th>Difficulty</th>
+        <th>Booking Date</th>
+        <th>Booking Status</th>
+        <th>Trek Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for booking in bookings %}
+
+    <tr>
+
+        <td>{{ booking.id }}</td>
+
+        <td>{{ booking.trek.name }}</td>
+
+        <td>{{ booking.trek.location }}</td>
+
+        <td>{{ booking.trek.difficulty }}</td>
+
+        <td>{{ booking.booking_date }}</td>
+
+        <td>{{ booking.status }}</td>
+
+        <td>{{ booking.trek.status }}</td>
+
+        <td>
+
+            {% if booking.status == "Booked" and booking.trek.status == "Open" %}
+
+                <a href="{{ url_for('user.cancel_booking', booking_id=booking.id) }}">
+                    Cancel Booking
+                </a>
+
+            {% elif booking.status == "Cancelled" %}
+
+                Cancelled
+
+            {% elif booking.status == "Completed" %}
+
+                Trek Completed
+
+            {% else %}
+
+                -
+
+            {% endif %}
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% else %}
+
+<p>You have not booked any treks yet.</p>
+
+{% endif %}
+
+{% endblock %}

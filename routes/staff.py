@@ -88,7 +88,15 @@ def manage_trek(trek_id):
             )
 
         trek.status = new_status
+        if trek.status == "Completed":
 
+            bookings = Booking.query.filter_by(
+                trek_id=trek.id,
+                status="Booked"
+            ).all()
+
+            for booking in bookings:
+                booking.status = "Completed"
         db.session.commit()
 
         flash("Trek updated successfully.")
