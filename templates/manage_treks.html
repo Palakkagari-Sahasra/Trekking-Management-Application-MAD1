@@ -14,7 +14,7 @@ Manage Treks
 
 <br><br>
 
-<table border="1" cellpadding="8">
+<table class="table table-bordered table-hover">
 
 <tr>
     <th>ID</th>
@@ -41,11 +41,11 @@ Manage Treks
 
 <td>
 
-<a href="{{ url_for('admin.edit_trek', trek_id=trek.id) }}">
-Edit
+<a href="{{ url_for('admin.edit_trek', trek_id=trek.id) }}"
+   class="btn btn-primary btn-sm">
+    Edit
 </a>
 
-|
 {% if trek.status == "Pending" or trek.status == "Approved" %}
 
 <a href="{{ url_for('admin.delete_trek', trek_id=trek.id) }}"

@@ -1,21 +1,26 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Trekking Management Application</title>
-</head>
-<body>
+<div class="container text-center mt-5">
 
-    <h1>Trekking Management Application</h1>
+    <h1 class="display-4 text-success">
+        🏔 Reach the Unseen
+    </h1>
 
-    <p>
-        Manage trekking events, staff assignments, and participant bookings
-        through a centralized platform.
+    <p class="lead">
+        Adventure Begins Here
     </p>
 
-    <hr>
-<a href="{{ url_for('authentication.login') }}">Login</a>
-|
-<a href="{{ url_for('authentication.register') }}">Register</a>
+    <p>
+        Explore breathtaking trekking destinations,
+        manage bookings, and enjoy unforgettable adventures.
+    </p>
 
-</body>
-</html>
+    <a href="{{ url_for('authentication.login') }}"
+       class="btn btn-success btn-lg">
+        Login
+    </a>
+
+    <a href="{{ url_for('authentication.register') }}"
+       class="btn btn-outline-success btn-lg">
+        Register
+    </a>
+
+</div>

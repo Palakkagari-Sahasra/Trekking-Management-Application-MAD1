@@ -10,7 +10,7 @@ My Bookings
 
 {% if bookings %}
 
-<table border="1" cellpadding="8">
+<table class="table table-bordered table-hover">
 
     <tr>
         <th>Booking ID</th>
@@ -45,7 +45,7 @@ My Bookings
 
             {% if booking.status == "Booked" and booking.trek.status == "Open" %}
 
-                <a href="{{ url_for('user.cancel_booking', booking_id=booking.id) }}">
+                <a href="{{ url_for('user.cancel_booking', booking_id=booking.id) }}" class="btn btn-warning btn-sm" >
                     Cancel Booking
                 </a>
 

@@ -10,7 +10,7 @@ Staff Dashboard
 Welcome {{ username }}
 </h2>
 
-<table border="1" cellpadding="8">
+<table class="table table-bordered table-hover">
 
 <tr>
 
@@ -45,7 +45,7 @@ Welcome {{ username }}
 <td>
 
 <a href="{{ url_for('staff.manage_trek',
-trek_id=item.trek.id) }}">
+trek_id=item.trek.id) }}"class="btn btn-primary btn-sm">
 
 Manage
 

@@ -68,7 +68,8 @@ def book_trek(trek_id):
     # Prevent duplicate booking
     existing_booking = Booking.query.filter_by(
         user_id=session["user_id"],
-        trek_id=trek.id
+        trek_id=trek.id,
+        status="Booked"
     ).first()
 
     if existing_booking:

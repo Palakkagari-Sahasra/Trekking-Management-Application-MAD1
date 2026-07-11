@@ -16,7 +16,7 @@ Manage Staff
     {% endif %}
 {% endwith %}
 
-<table border="1" cellpadding="8">
+<table class="table table-bordered table-hover">
 
 <tr>
     <th>ID</th>
@@ -43,30 +43,31 @@ Manage Staff
 
 {% if staff.approval_status == "Pending" %}
 
-<a href="{{ url_for('admin.approve_staff', staff_id=staff.id) }}">
-Approve
+<a href="{{ url_for('admin.approve_staff', staff_id=staff.id) }}"
+   class="btn btn-success btn-sm">
+    Approve
 </a>
 
-|
-
-<a href="{{ url_for('admin.reject_staff', staff_id=staff.id) }}">
-Reject
+<a href="{{ url_for('admin.reject_staff', staff_id=staff.id) }}"
+   class="btn btn-danger btn-sm ms-1">
+    Reject
 </a>
 
 {% elif staff.is_blacklisted %}
 
-<a href="{{ url_for('admin.unblacklist_staff', staff_id=staff.id) }}">
-Unblacklist
+<a href="{{ url_for('admin.unblacklist_staff', staff_id=staff.id) }}"
+   class="btn btn-warning btn-sm">
+    Unblacklist
 </a>
 
 {% else %}
 
-<a href="{{ url_for('admin.blacklist_staff', staff_id=staff.id) }}">
-Blacklist
+<a href="{{ url_for('admin.blacklist_staff', staff_id=staff.id) }}"
+   class="btn btn-dark btn-sm">
+    Blacklist
 </a>
 
 {% endif %}
-
 </td>
 
 </tr>

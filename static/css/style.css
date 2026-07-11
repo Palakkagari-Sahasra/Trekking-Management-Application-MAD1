@@ -1,0 +1,95 @@
+body{
+    background:#f4f6f9;
+    font-family:'Segoe UI', Arial, sans-serif;
+}
+
+/* Header */
+
+h1{
+    text-align:center;
+    color:#14532d;
+    margin-top:20px;
+    font-weight:bold;
+}
+
+h2{
+    color:#14532d;
+    margin-bottom:20px;
+}
+
+/* Tables */
+
+table{
+    background:white;
+}
+
+th{
+    background:#198754 !important;
+    color:white !important;
+}
+
+/* Forms */
+
+form{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+    margin-bottom:20px;
+}
+
+/* Inputs */
+
+input,
+select,
+textarea{
+    margin-bottom:15px;
+}
+
+/* Search Box */
+
+.search-box{
+    width:300px !important;
+    display:inline-block;
+}
+
+/* Buttons */
+
+.btn-edit{
+    background:#0d6efd;
+    color:white;
+    padding:6px 12px;
+    border-radius:5px;
+    text-decoration:none;
+}
+
+.btn-delete{
+    background:#dc3545;
+    color:white;
+    padding:6px 12px;
+    border-radius:5px;
+    text-decoration:none;
+}
+
+.btn-book{
+    background:#198754;
+    color:white;
+    padding:6px 12px;
+    border-radius:5px;
+    text-decoration:none;
+}
+
+.btn-cancel{
+    background:#ffc107;
+    color:black;
+    padding:6px 12px;
+    border-radius:5px;
+    text-decoration:none;
+}
+
+.btn-edit:hover,
+.btn-delete:hover,
+.btn-book:hover,
+.btn-cancel:hover{
+    opacity:0.85;
+}

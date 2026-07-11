@@ -5,17 +5,95 @@ Admin Dashboard
 {% endblock %}
 
 {% block content %}
-<h3>Welcome, {{ username }}</h3>
-<h2>Dashboard</h2>
 
-<p><strong>Total Treks:</strong> {{ total_treks }}</p>
+<h2 class="mb-4">👋 Welcome, {{ username }}</h2>
 
-<p><strong>Total Trekkers:</strong> {{ total_users }}</p>
+<div class="row">
 
-<p><strong>Total Staff:</strong> {{ total_staff }}</p>
+    <div class="col-md-4 mb-4">
 
-<p><strong>Pending Staff Requests:</strong> {{ pending_staff }}</p>
+        <div class="card text-center shadow border-success">
 
-<p><strong>Total Bookings:</strong> {{ total_bookings }}</p>
+            <div class="card-body">
+
+                <h5 class="card-title">🏔 Total Treks</h5>
+
+                <h2 class="text-success">{{ total_treks }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card text-center shadow border-primary">
+
+            <div class="card-body">
+
+                <h5 class="card-title">🥾 Total Trekkers</h5>
+
+                <h2 class="text-primary">{{ total_users }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card text-center shadow border-warning">
+
+            <div class="card-body">
+
+                <h5 class="card-title">👨‍💼 Total Staff</h5>
+
+                <h2 class="text-warning">{{ total_staff }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="col-md-6 mb-4">
+
+        <div class="card text-center shadow border-danger">
+
+            <div class="card-body">
+
+                <h5 class="card-title">⏳ Pending Staff Requests</h5>
+
+                <h2 class="text-danger">{{ pending_staff }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6 mb-4">
+
+        <div class="card text-center shadow border-info">
+
+            <div class="card-body">
+
+                <h5 class="card-title">📖 Total Bookings</h5>
+
+                <h2 class="text-info">{{ total_bookings }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
 {% endblock %}

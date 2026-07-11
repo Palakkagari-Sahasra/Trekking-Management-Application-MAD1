@@ -16,7 +16,7 @@ Manage Users
     {% endif %}
 {% endwith %}
 
-<table border="1" cellpadding="8">
+<table class="table table-bordered table-hover">
 
 <tr>
     <th>ID</th>
@@ -41,14 +41,16 @@ Manage Users
 
 {% if user.is_blacklisted %}
 
-<a href="{{ url_for('admin.unblacklist_user', user_id=user.id) }}">
-Unblacklist
+<a href="{{ url_for('admin.unblacklist_user', user_id=user.id) }}"
+   class="btn btn-warning btn-sm">
+    Unblacklist
 </a>
 
 {% else %}
 
-<a href="{{ url_for('admin.blacklist_user', user_id=user.id) }}">
-Blacklist
+<a href="{{ url_for('admin.blacklist_user', user_id=user.id) }}"
+   class="btn btn-dark btn-sm">
+    Blacklist
 </a>
 
 {% endif %}

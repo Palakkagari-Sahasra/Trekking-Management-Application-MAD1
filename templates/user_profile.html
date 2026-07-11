@@ -6,54 +6,110 @@ My Profile
 
 {% block content %}
 
-<h2>My Profile</h2>
+<div class="container mt-4">
+
+<div class="row justify-content-center">
+
+<div class="col-md-7">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<h2 class="text-center text-success mb-4">
+
+👤 My Profile
+
+</h2>
 
 <form method="POST">
 
-<label>Username</label><br>
+<div class="mb-3">
+
+<label class="form-label">
+
+Username
+
+</label>
 
 <input
+class="form-control"
 type="text"
 value="{{ user.username }}"
 readonly>
 
-<br><br>
+</div>
 
-<label>Email</label><br>
+<div class="mb-3">
+
+<label class="form-label">
+
+Email
+
+</label>
 
 <input
+class="form-control"
 type="email"
 value="{{ user.email }}"
 readonly>
 
-<br><br>
+</div>
 
-<label>Phone Number</label><br>
+<div class="mb-3">
+
+<label class="form-label">
+
+Phone Number
+
+</label>
 
 <input
+class="form-control"
 type="text"
 name="phone_number"
 value="{{ user.phone_number }}"
 required>
 
-<br><br>
+</div>
 
-<label>Bio</label><br>
+<div class="mb-3">
+
+<label class="form-label">
+
+Bio
+
+</label>
 
 <textarea
+class="form-control"
 name="bio"
-rows="5"
-cols="40"
+rows="4"
 required>{{ user.bio }}</textarea>
 
-<br><br>
+</div>
 
-<button type="submit">
+<div class="text-center">
+
+<button
+class="btn btn-success">
 
 Update Profile
 
 </button>
 
+</div>
+
 </form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
 
 {% endblock %}

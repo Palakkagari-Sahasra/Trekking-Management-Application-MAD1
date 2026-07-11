@@ -52,7 +52,7 @@ User Dashboard
 
 {% if treks %}
 
-<table border="1" cellpadding="8">
+<table class="table table-bordered table-hover">
 
 <tr>
 
@@ -103,7 +103,7 @@ Full
 
 {% else %}
 
-<a href="{{ url_for('user.book_trek', trek_id=trek.id) }}">
+<a href="{{ url_for('user.book_trek', trek_id=trek.id) }}"class="btn btn-primary btn-sm">
 Book Trek
 </a>
 
