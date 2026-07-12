@@ -6,161 +6,66 @@ Create Trek
 
 {% block content %}
 
-<div class="container mt-4">
-
-<div class="card shadow">
-
-<div class="card-header bg-success text-white">
-
-<h3 class="mb-0">🏔 Create New Trek</h3>
-
-</div>
-
-<div class="card-body">
+<h2>Create Trek</h2>
 
 <form method="POST">
 
-<div class="mb-3">
+    <label>Trek Name</label><br>
+    <input type="text" name="name" required><br><br>
 
-<label class="form-label">Trek Name</label>
+    <label>Location</label><br>
+    <input type="text" name="location" required><br><br>
 
-<input
-type="text"
-name="name"
-class="form-control"
-required>
+    <label>Difficulty</label><br>
 
-</div>
+    <select name="difficulty">
 
-<div class="mb-3">
+        <option>Easy</option>
 
-<label class="form-label">Location</label>
+        <option>Moderate</option>
 
-<input
-type="text"
-name="location"
-class="form-control"
-required>
+        <option>Hard</option>
 
-</div>
+    </select>
 
-<div class="mb-3">
+    <br><br>
 
-<label class="form-label">Difficulty</label>
+    <label>Duration (Days)</label><br>
+    <input type="number" name="duration" required><br><br>
 
-<select
-name="difficulty"
-class="form-select">
+    <label>Available Slots</label><br>
+    <input type="number" name="available_slots" required><br><br>
 
-<option>Easy</option>
+    <label>Start Date</label><br>
+    <input type="date" name="start_date" required><br><br>
 
-<option>Moderate</option>
+    <label>End Date</label><br>
+    <input type="date" name="end_date" required><br><br>
 
-<option>Hard</option>
+    <label>Status</label><br>
 
-</select>
+    <select name="status">
+    <option selected>Pending</option>
+    <option>Approved</option>
+    <option>Open</option>
+    <option>Closed</option>
+    <option>Completed</option>
+    </select>
 
-</div>
+    <br><br>
 
-<div class="row">
+    <label>Description</label><br>
 
-<div class="col-md-6">
+    <textarea
+        name="description"
+        rows="5"
+        cols="40">
+    </textarea>
 
-<label class="form-label">Duration (Days)</label>
+    <br><br>
+<label>Assign Staff </label>
 
-<input
-type="number"
-name="duration"
-min="1"
-step="1"
-class="form-control"
-required>
-
-</div>
-
-<div class="col-md-6">
-
-<label class="form-label">Available Slots</label>
-
-<input
-type="number"
-name="available_slots"
-min="1"
-step="1"
-class="form-control"
-required>
-
-</div>
-
-</div>
-
-<br>
-
-<div class="row">
-
-<div class="col-md-6">
-
-<label class="form-label">Start Date</label>
-
-<input
-type="date"
-name="start_date"
-class="form-control"
-required>
-
-</div>
-
-<div class="col-md-6">
-
-<label class="form-label">End Date</label>
-
-<input
-type="date"
-name="end_date"
-class="form-control"
-required>
-
-</div>
-
-</div>
-
-<br>
-
-<div class="mb-3">
-
-<label class="form-label">Status</label>
-
-<select
-name="status"
-class="form-select"
-required>
-
-<option value="Pending">Pending</option>
-
-<option value="Approved">Approved</option>
-
-</select>
-
-</div>
-
-<div class="mb-3">
-
-<label class="form-label">Description</label>
-
-<textarea
-name="description"
-rows="4"
-class="form-control"></textarea>
-
-</div>
-
-<div class="mb-3">
-
-<label class="form-label">Assign Staff</label>
-
-<select
-name="staff_id"
-class="form-select">
+<select name="staff_id">
 
 <option value="">No Staff</option>
 
@@ -175,35 +80,10 @@ class="form-select">
 {% endfor %}
 
 </select>
-
-</div>
-
-<div class="text-center">
-
-<button
-type="submit"
-class="btn btn-success">
-
-Create Trek
-
-</button>
-
-<a
-href="{{ url_for('admin.manage_treks') }}"
-class="btn btn-secondary">
-
-Cancel
-
-</a>
-
-</div>
+<br><br>
+    <button type="submit">
+        Create Trek
+    </button>
 
 </form>
-
-</div>
-
-</div>
-
-</div>
-
 {% endblock %}
