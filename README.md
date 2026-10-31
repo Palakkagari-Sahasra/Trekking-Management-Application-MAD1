@@ -148,7 +148,7 @@ Main tables include:
 
 ## Author
 
-**Name:** Palakkagari
+**Name:** Palakkagari Sahasra
 
 **Roll Number:** 24F2005076
 
